@@ -3,9 +3,10 @@ import {
   Wrench,
   CalendarCheck,
   Headphones,
-  ShieldCheck,
-  ClipboardList,
-  GraduationCap,
+  Sun,
+  Zap,
+  Battery,
+  Handshake,
   ArrowRight,
   Phone,
   CheckCircle,
@@ -14,29 +15,27 @@ import FadeInSection from '../components/FadeInSection'
 import { SERVICES, COMPANY } from '../data/siteData'
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  sun: Sun,
+  zap: Zap,
+  battery: Battery,
+  headphones: Headphones,
+  handshake: Handshake,
   wrench: Wrench,
   calendar: CalendarCheck,
-  headphones: Headphones,
-  shield: ShieldCheck,
-  clipboard: ClipboardList,
-  users: GraduationCap,
 }
 
 export default function Services() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-brand-navy py-16 md:py-20">
+      <section className="bg-brand-navy py-14 md:py-18">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-sm font-semibold text-brand-green-light uppercase tracking-wider mb-3">
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">
             Our Services
-          </p>
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">
-            Comprehensive Support & Services
           </h1>
-          <p className="text-white/70 max-w-2xl text-lg">
-            From installation to maintenance, we provide end-to-end services to
-            ensure your power systems operate at peak performance.
+          <p className="text-white/60 max-w-xl">
+            From solar installations to power backup, we handle everything from
+            site assessment to after-sales support.
           </p>
         </div>
       </section>
@@ -147,11 +146,11 @@ export default function Services() {
                 </h2>
                 <div className="space-y-5">
                   {[
-                    { title: 'Certified Technicians', desc: 'Our installation and service teams are factory-trained and certified.' },
-                    { title: 'Quick Response Times', desc: 'Average response time under 24 hours for service requests.' },
-                    { title: 'Genuine Parts', desc: 'All replacements use genuine manufacturer parts with warranty.' },
-                    { title: 'Pan-India Coverage', desc: 'Service available through our network of 500+ authorized partners.' },
-                    { title: 'Transparent Pricing', desc: 'No hidden charges. All costs communicated upfront before any work begins.' },
+                    { title: 'Certified Technicians', desc: 'Factory-trained and certified installation and service teams.' },
+                    { title: 'Quick Response', desc: 'Under 24+ hour average response time for service requests.' },
+                    { title: 'Genuine Parts', desc: 'All replacements use genuine Microtek parts with warranty.' },
+                    { title: 'Pan-India Coverage', desc: 'Delivery and service support to 500+ locations.' },
+                    { title: 'Transparent Pricing', desc: 'No hidden charges. All costs communicated upfront.' },
                   ].map((item) => (
                     <div key={item.title} className="flex items-start gap-3">
                       <CheckCircle size={18} className="text-brand-green mt-0.5 shrink-0" />

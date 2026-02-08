@@ -8,6 +8,7 @@ import {
   Send,
   CheckCircle,
   AlertCircle,
+  MessageCircle,
 } from 'lucide-react'
 import FadeInSection from '../components/FadeInSection'
 import { COMPANY, PRODUCT_CATEGORIES } from '../data/siteData'
@@ -49,15 +50,12 @@ export default function Contact() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-brand-navy py-16 md:py-20">
+      <section className="bg-brand-navy py-14 md:py-18">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-sm font-semibold text-brand-green-light uppercase tracking-wider mb-3">
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">
             Get In Touch
-          </p>
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">
-            Request a Quote Today
           </h1>
-          <p className="text-white/70 max-w-2xl text-lg">
+          <p className="text-white/60 max-w-xl">
             Share your requirements and our team will get back to you with the best
             pricing and solutions.
           </p>
@@ -278,21 +276,20 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  {/* Response rate */}
+                  {/* WhatsApp */}
                   <div className="bg-brand-green rounded-xl p-7 text-white">
-                    <div className="flex items-center justify-between mb-4">
-                      <p className="text-sm font-medium text-white/80">Response Rate</p>
-                      <p className="text-3xl font-bold">{COMPANY.responseRate}%</p>
-                    </div>
-                    <div className="w-full bg-white/20 rounded-full h-2 mb-4">
-                      <div
-                        className="bg-white rounded-full h-2"
-                        style={{ width: `${COMPANY.responseRate}%` }}
-                      />
-                    </div>
-                    <p className="text-sm text-white/80">
-                      Our team typically responds to enquiries within a few hours
-                      during business days.
+                    <p className="text-sm font-medium text-white/80 mb-3">Quick Connect</p>
+                    <a
+                      href={`https://wa.me/${COMPANY.whatsapp}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-white text-brand-green px-6 py-3 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors w-full justify-center"
+                    >
+                      <MessageCircle size={16} />
+                      Chat on WhatsApp
+                    </a>
+                    <p className="text-sm text-white/70 mt-3">
+                      Our team typically responds within a few hours during business days.
                     </p>
                   </div>
 
@@ -324,7 +321,7 @@ export default function Contact() {
             <MapPin size={32} className="text-brand-green mx-auto mb-3" />
             <p className="text-sm font-medium text-brand-navy">{COMPANY.address}</p>
             <a
-              href={`https://www.google.com/maps/search/${encodeURIComponent(COMPANY.address)}`}
+              href={COMPANY.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-brand-green hover:text-brand-green-dark transition-colors mt-2 inline-block"

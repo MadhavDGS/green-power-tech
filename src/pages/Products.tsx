@@ -7,17 +7,14 @@ export default function Products() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-brand-navy py-16 md:py-20">
+      <section className="bg-brand-navy py-14 md:py-18">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-sm font-semibold text-brand-green-light uppercase tracking-wider mb-3">
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">
             Product Catalogue
-          </p>
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">
-            Premium Power Equipment & Energy Solutions
           </h1>
-          <p className="text-white/70 max-w-2xl text-lg">
-            Explore our comprehensive range of high-quality inverters, batteries,
-            UPS systems, and solar products designed for reliability and performance.
+          <p className="text-white/60 max-w-xl">
+            Genuine Microtek inverters, batteries, UPS systems, and solar products
+            with manufacturer warranty and doorstep delivery.
           </p>
         </div>
       </section>

@@ -1,14 +1,5 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Building2,
-  Users,
-  Calendar,
-  TrendingUp,
-  CheckCircle,
-  Award,
-  Target,
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import FadeInSection from '../components/FadeInSection'
 import { COMPANY, STATS } from '../data/siteData'
 
@@ -16,78 +7,86 @@ export default function About() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-brand-navy py-16 md:py-20">
+      <section className="bg-brand-navy py-14 md:py-18">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-sm font-semibold text-brand-green-light uppercase tracking-wider mb-3">
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-white mb-3">
             About Us
-          </p>
-          <h1 className="text-3xl md:text-5xl font-display font-bold text-white mb-4">
-            India's Trusted Manufacturer of Premium Power Solutions
           </h1>
-          <p className="text-white/70 max-w-2xl text-lg">
-            With over 15 years of industry experience, we deliver cutting-edge
-            power equipment and energy solutions that power millions of homes and
-            businesses.
+          <p className="text-white/60 max-w-xl">
+            Authorized channel partner providing reliable power backup and solar
+            solutions since {COMPANY.established}.
           </p>
         </div>
       </section>
 
       {/* Company Story */}
-      <section className="py-20 md:py-28 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-14 items-center">
             <FadeInSection>
-              <div className="relative">
-                <img
-                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&q=80"
-                  alt="Manufacturing facility"
-                  className="rounded-2xl w-full aspect-[4/3] object-cover"
-                />
-                <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-sm rounded-xl p-5 shadow-lg">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <p className="text-2xl font-bold text-brand-navy">
-                        {COMPANY.established}
-                      </p>
-                      <p className="text-xs text-brand-muted">Established</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-brand-navy">500+</p>
-                      <p className="text-xs text-brand-muted">Dealers Pan-India</p>
-                    </div>
-                  </div>
-                </div>
+              <img
+                src="https://satyajan.com/images/hero/homepagesolar.jpeg"
+                alt="Satyajan Energy Solutions"
+                className="rounded-xl w-full aspect-[4/3] object-cover"
+              />
+            </FadeInSection>
+            <div>
+              <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-5">
+                Who We Are
+              </h2>
+              <div className="space-y-4 text-brand-muted leading-relaxed text-[15px]">
+                <p>
+                  Satyajan Energy Solutions is an authorized channel partner
+                  providing reliable power backup and solar solutions. We offer a
+                  wide range of inverters, batteries, UPS systems, and solar
+                  solutions to ensure uninterrupted power for homes and businesses.
+                </p>
+                <p>
+                  With years of experience and a commitment to quality, we deliver
+                  energy-efficient and future-ready solutions. Our team provides
+                  fast delivery, expert installation, and strong after-sales
+                  support.
+                </p>
+                <p>
+                  Trusted by dealers and customers across the region, we combine
+                  competitive pricing with excellent service. At Satyajan Energy
+                  Solutions, your needs are our top priority.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission / Vision / Values */}
+      <section className="py-16 md:py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-6">
+            <FadeInSection>
+              <div className="bg-white rounded-lg p-6 border border-gray-100 h-full">
+                <h3 className="font-semibold text-brand-navy mb-2">Our Mission</h3>
+                <p className="text-sm text-brand-muted leading-relaxed">
+                  To provide reliable, sustainable energy solutions that empower
+                  homes and businesses across India.
+                </p>
               </div>
             </FadeInSection>
-
-            <FadeInSection delay={150}>
-              <div>
-                <p className="text-sm font-semibold text-brand-green uppercase tracking-wider mb-3">
-                  Our Story
+            <FadeInSection delay={80}>
+              <div className="bg-white rounded-lg p-6 border border-gray-100 h-full">
+                <h3 className="font-semibold text-brand-navy mb-2">Our Vision</h3>
+                <p className="text-sm text-brand-muted leading-relaxed">
+                  To be India's most trusted partner for clean energy and power
+                  backup solutions.
                 </p>
-                <h2 className="text-3xl font-display font-bold text-brand-navy mb-6">
-                  A Legacy of Quality and Innovation
-                </h2>
-                <div className="space-y-4 text-brand-muted leading-relaxed">
-                  <p>
-                    Founded in {COMPANY.established}, {COMPANY.name} began with a clear
-                    mission: to manufacture reliable, efficient, and affordable power
-                    solutions for every Indian home and business. Over the years, we
-                    have grown from a small manufacturing unit to one of North India's
-                    most trusted power equipment brands.
-                  </p>
-                  <p>
-                    Our commitment to quality is reflected in every product we
-                    manufacture. From raw material sourcing to final assembly, every
-                    step undergoes rigorous quality checks to ensure our products meet
-                    the highest international standards.
-                  </p>
-                  <p>
-                    Today, with a network of over 500 authorized dealers across India,
-                    we continue to expand our reach while maintaining the quality and
-                    service that our customers have come to expect.
-                  </p>
-                </div>
+              </div>
+            </FadeInSection>
+            <FadeInSection delay={160}>
+              <div className="bg-white rounded-lg p-6 border border-gray-100 h-full">
+                <h3 className="font-semibold text-brand-navy mb-2">Our Values</h3>
+                <p className="text-sm text-brand-muted leading-relaxed">
+                  Quality, reliability, customer satisfaction, and commitment to
+                  a sustainable future.
+                </p>
               </div>
             </FadeInSection>
           </div>
@@ -95,143 +94,63 @@ export default function About() {
       </section>
 
       {/* Stats */}
-      <section className="bg-brand-cream py-16">
+      <section className="py-14 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {STATS.map((stat, i) => (
-              <FadeInSection key={i} delay={i * 80}>
-                <div className="text-center">
-                  <p className="text-3xl md:text-4xl font-bold text-brand-green mb-1">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm text-brand-muted">{stat.label}</p>
-                </div>
-              </FadeInSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <FadeInSection>
-            <div className="text-center mb-14">
-              <p className="text-sm font-semibold text-brand-green uppercase tracking-wider mb-3">
-                What Drives Us
-              </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy mb-4">
-                Our Core Values
-              </h2>
-            </div>
-          </FadeInSection>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Award,
-                title: 'Quality First',
-                desc: 'Every product undergoes stringent quality testing. We hold ISO 9001:2015 and BIS certifications to ensure consistent manufacturing standards.',
-              },
-              {
-                icon: Target,
-                title: 'Innovation',
-                desc: 'Continuous investment in research and development to deliver products that leverage the latest technology in power management and solar energy.',
-              },
-              {
-                icon: Users,
-                title: 'Customer Focus',
-                desc: 'Our dealer network and support infrastructure are designed to ensure every customer receives timely service and technical assistance.',
-              },
-              {
-                icon: TrendingUp,
-                title: 'Sustainability',
-                desc: 'Committed to a greener future through our expanding solar product range and energy-efficient manufacturing processes.',
-              },
-              {
-                icon: CheckCircle,
-                title: 'Reliability',
-                desc: 'Products engineered for long service life and consistent performance, backed by comprehensive warranty coverage.',
-              },
-              {
-                icon: Building2,
-                title: 'Trust',
-                desc: 'Over 15 years of delivering on our promises has built lasting relationships with dealers and customers across the country.',
-              },
-            ].map((value, i) => (
-              <FadeInSection key={value.title} delay={i * 80}>
-                <div className="bg-gray-50 rounded-xl p-7 border border-gray-100">
-                  <div className="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center mb-5">
-                    <value.icon size={22} className="text-brand-green" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-brand-navy mb-2">
-                    {value.title}
-                  </h3>
-                  <p className="text-sm text-brand-muted leading-relaxed">
-                    {value.desc}
-                  </p>
-                </div>
-              </FadeInSection>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-2xl md:text-3xl font-bold text-brand-green">
+                  {stat.value}
+                </p>
+                <p className="text-sm text-brand-muted mt-1">{stat.label}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Company Details */}
-      <section className="py-16 bg-gray-50 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <FadeInSection>
-            <div className="text-center mb-12">
-              <h2 className="text-2xl font-display font-bold text-brand-navy">
-                Company Details
-              </h2>
-            </div>
-          </FadeInSection>
-
-          <FadeInSection>
-            <div className="max-w-2xl mx-auto bg-white rounded-xl border border-gray-100 overflow-hidden">
-              {[
-                { label: 'Nature of Business', value: COMPANY.natureOfBusiness, icon: Building2 },
-                { label: 'Employees', value: COMPANY.employees, icon: Users },
-                { label: 'Legal Status', value: COMPANY.legalStatus, icon: CheckCircle },
-                { label: 'Annual Turnover', value: COMPANY.turnover, icon: TrendingUp },
-                { label: 'Year Established', value: String(COMPANY.established), icon: Calendar },
-                { label: 'GST Number', value: COMPANY.gst, icon: Award },
-              ].map((item, i) => (
-                <div
-                  key={item.label}
-                  className={`flex items-center gap-4 px-6 py-4 ${
-                    i < 5 ? 'border-b border-gray-50' : ''
-                  }`}
-                >
-                  <item.icon size={18} className="text-brand-green shrink-0" />
-                  <div className="flex-1">
-                    <p className="text-xs text-brand-muted">{item.label}</p>
-                    <p className="text-sm font-medium text-brand-navy">{item.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </FadeInSection>
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-2xl mx-auto px-6">
+          <h2 className="text-xl font-display font-bold text-brand-navy mb-6 text-center">
+            Company Information
+          </h2>
+          <div className="bg-white rounded-lg border border-gray-100 divide-y divide-gray-50">
+            {[
+              { label: 'Registered Name', value: COMPANY.legalName },
+              { label: 'Nature of Business', value: COMPANY.natureOfBusiness },
+              { label: 'Year Established', value: String(COMPANY.established) },
+              { label: 'Location', value: 'Hyderabad, Telangana' },
+              { label: 'Email', value: COMPANY.email },
+              { label: 'Phone', value: COMPANY.phone },
+            ].map((row) => (
+              <div
+                key={row.label}
+                className="flex items-center justify-between px-5 py-3"
+              >
+                <span className="text-sm text-brand-muted">{row.label}</span>
+                <span className="text-sm font-medium text-brand-navy">{row.value}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-brand-green">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4">
-            Ready to Partner With Us?
+      <section className="py-14 bg-brand-navy">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-2xl font-display font-bold text-white mb-3">
+            Ready to switch to clean energy?
           </h2>
-          <p className="text-white/80 mb-8 max-w-xl mx-auto">
-            Whether you are a dealer looking to expand your product line or a
-            business seeking reliable power solutions, we are here to help.
+          <p className="text-white/60 mb-6">
+            Get in touch for a free consultation and customized solution.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-white text-brand-green px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors"
+            className="inline-flex items-center gap-2 bg-brand-green text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-brand-green-dark transition-colors"
           >
-            Contact Us Today
-            <ArrowRight size={16} />
+            Contact Us
+            <ArrowRight size={15} />
           </Link>
         </div>
       </section>

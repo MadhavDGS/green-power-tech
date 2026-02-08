@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Phone, Mail, Zap } from 'lucide-react'
+import { Menu, X, Phone, Mail } from 'lucide-react'
 import { NAV_LINKS, COMPANY } from '../data/siteData'
 
 export default function Header() {
@@ -10,53 +10,69 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50">
       {/* Top bar */}
-      <div className="bg-brand-navy text-white/80 text-sm hidden md:block">
-        <div className="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center">
-          <div className="flex items-center gap-6">
-            <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone size={13} />
-              <span>{COMPANY.phone}</span>
+      <div className="bg-brand-navy text-white/70 text-xs hidden md:block">
+        <div className="max-w-7xl mx-auto px-6 py-1.5 flex justify-between items-center">
+          <div className="flex items-center gap-5">
+            <a
+              href={`tel:${COMPANY.phone}`}
+              className="flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Phone size={11} />
+              {COMPANY.phone}
             </a>
-            <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Mail size={13} />
-              <span>{COMPANY.email}</span>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <Mail size={11} />
+              {COMPANY.email}
             </a>
           </div>
-          <div className="text-white/60">
-            ISO 9001:2015 Certified | BIS Approved Products
-          </div>
+          <span className="text-white/40">
+            Authorized Microtek Channel Partner
+          </span>
         </div>
       </div>
 
       {/* Main nav */}
       <nav className="bg-white border-b border-gray-100 shadow-sm">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between h-16 md:h-18">
+          <div className="flex items-center justify-between h-14 md:h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-lg bg-brand-green flex items-center justify-center">
-                <Zap size={20} className="text-white" />
-              </div>
-              <div>
-                <span className="text-lg font-bold text-brand-navy tracking-tight">
-                  Green Power Tech
-                </span>
-              </div>
+            <Link to="/" className="flex items-center gap-2 shrink-0">
+              <img
+                src={COMPANY.logo}
+                alt={COMPANY.name}
+                className="h-8 w-auto"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement
+                  target.style.display = 'none'
+                  const fallback = target.nextElementSibling as HTMLElement
+                  if (fallback) fallback.style.display = 'block'
+                }}
+              />
+              <span
+                className="text-base font-bold text-brand-navy tracking-tight hidden"
+                style={{ display: 'none' }}
+              >
+                Satyajan
+              </span>
             </Link>
 
             {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-0.5">
               {NAV_LINKS.map((link) => {
-                const isActive = location.pathname === link.path || 
+                const isActive =
+                  location.pathname === link.path ||
                   (link.path !== '/' && location.pathname.startsWith(link.path))
                 return (
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-3 py-2 rounded text-sm transition-colors ${
                       isActive
-                        ? 'text-brand-green bg-brand-green/5'
-                        : 'text-brand-slate hover:text-brand-green hover:bg-gray-50'
+                        ? 'text-brand-green font-semibold'
+                        : 'text-brand-slate hover:text-brand-green'
                     }`}
                   >
                     {link.label}
@@ -66,19 +82,22 @@ export default function Header() {
             </div>
 
             {/* CTA + Mobile toggle */}
-            <div className="flex items-center gap-3">
-              <Link
-                to="/contact"
-                className="hidden md:inline-flex items-center gap-2 bg-brand-green text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-green-dark transition-colors"
+            <div className="flex items-center gap-2">
+              <a
+                href={`https://wa.me/${COMPANY.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-1.5 bg-brand-green text-white px-4 py-2 rounded text-sm font-semibold hover:bg-brand-green-dark transition-colors"
               >
-                Get Best Price
-              </Link>
+                <Phone size={14} />
+                WhatsApp
+              </a>
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden p-2 rounded-lg text-brand-slate hover:bg-gray-100 transition-colors"
+                className="md:hidden p-2 rounded text-brand-slate hover:bg-gray-100 transition-colors"
                 aria-label="Toggle menu"
               >
-                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
             </div>
           </div>
@@ -87,7 +106,7 @@ export default function Header() {
         {/* Mobile menu */}
         {menuOpen && (
           <div className="md:hidden border-t border-gray-100 bg-white">
-            <div className="px-4 py-3 space-y-1">
+            <div className="px-4 py-2 space-y-0.5">
               {NAV_LINKS.map((link) => {
                 const isActive = location.pathname === link.path
                 return (
@@ -95,9 +114,9 @@ export default function Header() {
                     key={link.path}
                     to={link.path}
                     onClick={() => setMenuOpen(false)}
-                    className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    className={`block px-3 py-2.5 rounded text-sm transition-colors ${
                       isActive
-                        ? 'text-brand-green bg-brand-green/5'
+                        ? 'text-brand-green font-semibold bg-brand-green/5'
                         : 'text-brand-slate hover:bg-gray-50'
                     }`}
                   >
@@ -105,21 +124,22 @@ export default function Header() {
                   </Link>
                 )
               })}
-              <Link
-                to="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="block text-center bg-brand-green text-white px-5 py-3 rounded-lg text-sm font-semibold mt-3"
+              <a
+                href={`https://wa.me/${COMPANY.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-center bg-brand-green text-white px-4 py-2.5 rounded text-sm font-semibold mt-2"
               >
-                Get Best Price
-              </Link>
+                WhatsApp Us
+              </a>
             </div>
-            <div className="px-4 py-3 border-t border-gray-100 flex flex-col gap-2 text-sm text-brand-muted">
+            <div className="px-4 py-3 border-t border-gray-100 flex flex-col gap-1.5 text-xs text-brand-muted">
               <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-2">
-                <Phone size={14} />
+                <Phone size={12} />
                 {COMPANY.phone}
               </a>
               <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-2">
-                <Mail size={14} />
+                <Mail size={12} />
                 {COMPANY.email}
               </a>
             </div>

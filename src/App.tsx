@@ -8,7 +8,7 @@ import About from './pages/About'
 import Products from './pages/Products'
 import ProductCategory from './pages/ProductCategory'
 import Services from './pages/Services'
-import Certifications from './pages/Certifications'
+import Certifications from './pages/WhyChooseUs'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 
@@ -33,6 +33,7 @@ export default function App() {
           <Route path="/products/:categorySlug" element={<ProductCategory />} />
           <Route path="/services" element={<Services />} />
           <Route path="/certifications" element={<Certifications />} />
+          <Route path="/why-choose-us" element={<Certifications />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

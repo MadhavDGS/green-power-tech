@@ -1,109 +1,64 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Shield,
-  Award,
-  Users,
-  Zap,
-  ChevronRight,
-  Phone,
-  CheckCircle,
-} from 'lucide-react'
+import { ArrowRight, ChevronRight, Phone, Star, ChevronDown } from 'lucide-react'
 import FadeInSection from '../components/FadeInSection'
-import { COMPANY, STATS, PRODUCT_CATEGORIES, SERVICES } from '../data/siteData'
+import {
+  COMPANY,
+  STATS,
+  PRODUCT_CATEGORIES,
+  SERVICES,
+  TESTIMONIALS,
+  FAQS,
+} from '../data/siteData'
+import { useState } from 'react'
 
 function HeroSection() {
   return (
-    <section className="relative bg-brand-navy overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-blue to-brand-navy" />
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 right-20 w-96 h-96 bg-brand-green rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-72 h-72 bg-brand-gold rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 lg:py-40">
+    <section className="bg-brand-navy">
+      <div className="max-w-7xl mx-auto px-6 py-20 md:py-28 lg:py-36">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-1.5 text-sm text-white/80 mb-6">
-              <Shield size={14} className="text-brand-green-light" />
-              ISO 9001:2015 Certified Manufacturer
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-6">
-              Premium Power Equipment &{' '}
-              <span className="text-brand-green-light">Energy Solutions</span>
-            </h1>
-            <p className="text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
-              India's trusted manufacturer delivering cutting-edge inverters,
-              batteries, UPS systems, and solar solutions to homes and businesses
-              across the country.
+            <p className="text-brand-green-light text-sm font-medium mb-4">
+              Authorized Microtek Channel Partner
             </p>
-            <div className="flex flex-wrap gap-4">
+            <h1 className="text-3xl md:text-5xl lg:text-[3.4rem] font-display font-bold text-white leading-tight mb-5">
+              Power Your Future with Clean Solar Energy
+            </h1>
+            <p className="text-white/60 leading-relaxed mb-8 max-w-lg">
+              Save up to 80% on electricity bills. Inverters, batteries, UPS
+              systems, and complete solar solutions for homes and businesses
+              across India.
+            </p>
+            <div className="flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-brand-green text-white px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-brand-green-dark transition-colors"
+                className="inline-flex items-center gap-2 bg-brand-green text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-brand-green-dark transition-colors"
               >
-                Get Best Price
-                <ArrowRight size={16} />
+                Book Free Consultation
+                <ArrowRight size={15} />
               </Link>
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-white/15 transition-colors"
+                className="inline-flex items-center gap-2 bg-white/10 text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-white/15 transition-colors"
               >
-                View Products
+                Browse Products
               </Link>
             </div>
+            <div className="flex items-center gap-6 mt-10 pt-8 border-t border-white/10">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-xl font-bold text-white">{stat.value}</p>
+                  <p className="text-xs text-white/40">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-
           <div className="hidden lg:block">
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&q=80"
-                alt="Solar panel installation"
-                className="rounded-2xl shadow-2xl w-full aspect-[4/3] object-cover"
-              />
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-xl p-5 shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center">
-                    <Award size={24} className="text-brand-green" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-brand-navy">15+</p>
-                    <p className="text-xs text-brand-muted">Years of Excellence</p>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute -top-4 -right-4 bg-white rounded-xl p-5 shadow-lg">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-brand-gold/10 rounded-lg flex items-center justify-center">
-                    <Users size={24} className="text-brand-gold" />
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-brand-navy">500+</p>
-                    <p className="text-xs text-brand-muted">Dealers Nationwide</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img
+              src="https://satyajan.com/images/hero/homepagesolar.jpeg"
+              alt="Solar panel installation by Satyajan Energy Solutions"
+              className="rounded-xl w-full aspect-[4/3] object-cover"
+            />
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function StatsBar() {
-  return (
-    <section className="bg-white border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-          {STATS.map((stat, i) => (
-            <div key={i} className="text-center">
-              <p className="text-3xl md:text-4xl font-bold text-brand-green mb-1">
-                {stat.value}
-              </p>
-              <p className="text-sm text-brand-muted">{stat.label}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
@@ -112,63 +67,47 @@ function StatsBar() {
 
 function ProductsOverview() {
   return (
-    <section className="py-20 md:py-28 bg-brand-cream">
+    <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <FadeInSection>
-          <div className="text-center mb-14">
-            <p className="text-sm font-semibold text-brand-green uppercase tracking-wider mb-3">
-              Our Product Range
-            </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy mb-4">
-              Premium Power Equipment
-            </h2>
-            <p className="text-brand-muted max-w-2xl mx-auto">
-              Explore our comprehensive range of high-quality inverters, batteries,
-              UPS systems, and solar products designed for reliability and performance.
-            </p>
-          </div>
-        </FadeInSection>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PRODUCT_CATEGORIES.map((cat, i) => (
-            <FadeInSection key={cat.slug} delay={i * 100}>
-              <Link
-                to={`/products/${cat.slug}`}
-                className="group block bg-white rounded-xl overflow-hidden border border-gray-100 hover:border-brand-green/30 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img
-                    src={cat.image}
-                    alt={cat.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-semibold text-brand-navy group-hover:text-brand-green transition-colors mb-1">
-                    {cat.title}
-                  </h3>
-                  <p className="text-sm text-brand-muted mb-3">{cat.subtitle}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-green">
-                    View range
-                    <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </div>
-              </Link>
-            </FadeInSection>
-          ))}
+        <div className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-3">
+            Products &amp; Services
+          </h2>
+          <p className="text-brand-muted max-w-xl">
+            Comprehensive range of power solutions backed by Microtek quality
+            and our expert support.
+          </p>
         </div>
 
-        <FadeInSection>
-          <div className="text-center mt-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PRODUCT_CATEGORIES.map((cat) => (
             <Link
-              to="/products"
-              className="inline-flex items-center gap-2 bg-brand-navy text-white px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-brand-blue transition-colors"
+              key={cat.slug}
+              to={`/products/${cat.slug}`}
+              className="group block bg-gray-50 rounded-lg overflow-hidden border border-gray-100 hover:border-brand-green/30 hover:shadow-md transition-all"
             >
-              View All Products
-              <ArrowRight size={16} />
+              <div className="aspect-[16/10] overflow-hidden">
+                <img
+                  src={cat.image}
+                  alt={cat.title}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-semibold text-brand-navy group-hover:text-brand-green transition-colors">
+                  {cat.title}
+                </h3>
+                <p className="text-sm text-brand-muted mt-1 line-clamp-1">
+                  {cat.subtitle}
+                </p>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-brand-green mt-3">
+                  View range
+                  <ChevronRight size={13} />
+                </span>
+              </div>
             </Link>
-          </div>
-        </FadeInSection>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -176,53 +115,46 @@ function ProductsOverview() {
 
 function AboutPreview() {
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="py-16 md:py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-14 items-center">
           <FadeInSection>
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&q=80"
-                alt="Manufacturing facility"
-                className="rounded-2xl w-full aspect-[4/3] object-cover"
-              />
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-brand-navy/20 to-transparent" />
-            </div>
+            <img
+              src="https://satyajan.com/images/faqs/homeimagefaq.jpeg"
+              alt="Satyajan Energy Solutions office"
+              className="rounded-xl w-full aspect-[4/3] object-cover"
+            />
           </FadeInSection>
-
-          <FadeInSection delay={150}>
-            <div>
-              <p className="text-sm font-semibold text-brand-green uppercase tracking-wider mb-3">
-                About Our Company
-              </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy mb-6">
-                India's Trusted Manufacturer of Premium Power Solutions
-              </h2>
-              <p className="text-brand-muted leading-relaxed mb-8">
-                {COMPANY.description}
-              </p>
-              <div className="grid grid-cols-2 gap-4 mb-8">
-                {[
-                  'ISO 9001:2015 Certified',
-                  '500+ Authorized Dealers',
-                  '15+ Years Experience',
-                  'BIS Approved Products',
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <CheckCircle size={16} className="text-brand-green shrink-0" />
-                    <span className="text-sm text-brand-slate">{item}</span>
-                  </div>
-                ))}
+          <div>
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-4">
+              About Satyajan Energy Solutions
+            </h2>
+            <p className="text-brand-muted leading-relaxed mb-4">
+              {COMPANY.description}
+            </p>
+            <p className="text-brand-muted leading-relaxed mb-6">
+              With years of experience and a commitment to quality, we deliver
+              energy-efficient and future-ready solutions. Our team provides fast
+              delivery, expert installation, and strong after-sales support.
+            </p>
+            <div className="grid grid-cols-2 gap-3 mb-6">
+              <div className="bg-white rounded-md p-3 border border-gray-100">
+                <p className="text-lg font-bold text-brand-navy">Since {COMPANY.established}</p>
+                <p className="text-xs text-brand-muted">Established</p>
               </div>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-brand-green hover:text-brand-green-dark transition-colors"
-              >
-                Learn more about us
-                <ArrowRight size={16} />
-              </Link>
+              <div className="bg-white rounded-md p-3 border border-gray-100">
+                <p className="text-lg font-bold text-brand-navy">Hyderabad</p>
+                <p className="text-xs text-brand-muted">Headquarters</p>
+              </div>
             </div>
-          </FadeInSection>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 text-sm font-medium text-brand-green hover:text-brand-green-dark transition-colors"
+            >
+              Read more about us
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -231,52 +163,125 @@ function AboutPreview() {
 
 function ServicesPreview() {
   return (
-    <section className="py-20 md:py-28 bg-gray-50">
+    <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <FadeInSection>
-          <div className="text-center mb-14">
-            <p className="text-sm font-semibold text-brand-green uppercase tracking-wider mb-3">
-              Our Services
-            </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-brand-navy mb-4">
-              Comprehensive Support
-            </h2>
-            <p className="text-brand-muted max-w-2xl mx-auto">
-              From installation to maintenance, we provide end-to-end services to
-              ensure your power systems operate at peak performance.
-            </p>
-          </div>
-        </FadeInSection>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.slice(0, 3).map((service, i) => (
-            <FadeInSection key={service.title} delay={i * 100}>
-              <div className="bg-white rounded-xl p-7 border border-gray-100 hover:border-brand-green/20 hover:shadow-md transition-all">
-                <div className="w-12 h-12 bg-brand-green/10 rounded-lg flex items-center justify-center mb-5">
-                  <Zap size={22} className="text-brand-green" />
-                </div>
-                <h3 className="text-lg font-semibold text-brand-navy mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-brand-muted leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            </FadeInSection>
+        <div className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-3">
+            What We Do
+          </h2>
+          <p className="text-brand-muted max-w-xl">
+            From solar installations to power backup, we handle it all.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SERVICES.slice(0, 3).map((service) => (
+            <div
+              key={service.title}
+              className="bg-gray-50 rounded-lg p-6 border border-gray-100"
+            >
+              <h3 className="font-semibold text-brand-navy mb-2">
+                {service.title}
+              </h3>
+              <p className="text-sm text-brand-muted leading-relaxed">
+                {service.description}
+              </p>
+            </div>
           ))}
         </div>
+        <div className="mt-8">
+          <Link
+            to="/services"
+            className="inline-flex items-center gap-2 text-sm font-medium text-brand-green hover:text-brand-green-dark transition-colors"
+          >
+            All services
+            <ArrowRight size={14} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-        <FadeInSection>
-          <div className="text-center mt-10">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-green hover:text-brand-green-dark transition-colors"
+function TestimonialsSection() {
+  return (
+    <section className="py-16 md:py-24 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-3">
+            What Our Clients Say
+          </h2>
+          <p className="text-brand-muted">
+            Real experiences from satisfied customers across India.
+          </p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-5">
+          {TESTIMONIALS.map((t) => (
+            <div
+              key={t.name}
+              className="bg-white rounded-lg p-6 border border-gray-100"
             >
-              View all services
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </FadeInSection>
+              <div className="flex gap-0.5 mb-3">
+                {Array.from({ length: t.rating }).map((_, i) => (
+                  <Star
+                    key={i}
+                    size={14}
+                    className="text-yellow-500 fill-yellow-500"
+                  />
+                ))}
+              </div>
+              <p className="text-sm text-brand-muted leading-relaxed mb-4">
+                &ldquo;{t.text}&rdquo;
+              </p>
+              <p className="text-sm font-semibold text-brand-navy">{t.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  return (
+    <section className="py-16 md:py-24 bg-white">
+      <div className="max-w-3xl mx-auto px-6">
+        <div className="mb-10">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-brand-navy mb-3">
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <div className="space-y-3">
+          {FAQS.map((faq, i) => (
+            <div
+              key={i}
+              className="border border-gray-100 rounded-lg overflow-hidden"
+            >
+              <button
+                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                className="w-full flex items-center justify-between p-4 text-left bg-gray-50 hover:bg-gray-100 transition-colors"
+              >
+                <span className="text-sm font-medium text-brand-navy pr-4">
+                  {faq.question}
+                </span>
+                <ChevronDown
+                  size={16}
+                  className={`text-brand-muted shrink-0 transition-transform ${
+                    openIndex === i ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {openIndex === i && (
+                <div className="px-4 py-3 bg-white">
+                  <p className="text-sm text-brand-muted leading-relaxed">
+                    {faq.answer}
+                  </p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -284,37 +289,33 @@ function ServicesPreview() {
 
 function DealerCTA() {
   return (
-    <section className="py-20 md:py-24 bg-brand-navy relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-0 left-1/3 w-96 h-96 bg-brand-green rounded-full blur-3xl" />
-      </div>
-      <div className="relative max-w-4xl mx-auto px-6 text-center">
-        <FadeInSection>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-5">
-            Join Our Trusted Dealer Network
-          </h2>
-          <p className="text-white/70 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Become an authorized dealer and grow your business with India's leading
-            power solutions manufacturer. Access exclusive products, competitive
-            margins, and dedicated support.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 bg-brand-green text-white px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-brand-green-dark transition-colors"
-            >
-              Become a Dealer
-              <ArrowRight size={16} />
-            </Link>
-            <a
-              href={`tel:${COMPANY.phone}`}
-              className="inline-flex items-center gap-2 bg-white/10 text-white border border-white/20 px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-white/15 transition-colors"
-            >
-              <Phone size={16} />
-              Call Us Now
-            </a>
-          </div>
-        </FadeInSection>
+    <section className="py-16 bg-brand-navy">
+      <div className="max-w-4xl mx-auto px-6 text-center">
+        <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4">
+          Join Our Dealer Network
+        </h2>
+        <p className="text-white/60 max-w-xl mx-auto mb-8">
+          Become a part of India's growing energy solutions network. Exclusive
+          territory rights, competitive margins, and full product training.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 bg-brand-green text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-brand-green-dark transition-colors"
+          >
+            Become a Dealer
+            <ArrowRight size={15} />
+          </Link>
+          <a
+            href={`https://wa.me/${COMPANY.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-white/10 text-white px-6 py-3 rounded-md text-sm font-medium hover:bg-white/15 transition-colors"
+          >
+            <Phone size={15} />
+            WhatsApp Us
+          </a>
+        </div>
       </div>
     </section>
   )
@@ -324,10 +325,11 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <StatsBar />
       <ProductsOverview />
       <AboutPreview />
       <ServicesPreview />
+      <TestimonialsSection />
+      <FAQSection />
       <DealerCTA />
     </>
   )

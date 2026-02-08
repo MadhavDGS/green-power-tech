@@ -57,15 +57,15 @@ export default function ProductCategory() {
                 <p className="text-brand-muted leading-relaxed mb-6">
                   {category.description}
                 </p>
-                <div className="space-y-3 mb-6">
+                <div className="space-y-2 mb-6">
                   {[
-                    'Manufactured under strict quality control',
-                    'Comprehensive warranty coverage',
-                    'Technical support available',
-                    'Nationwide dealer availability',
+                    'Genuine Microtek products with full warranty',
+                    'Free installation and product training',
+                    'Technical support and after-sales service',
+                    'Delivery across 500+ locations in India',
                   ].map((point) => (
-                    <div key={point} className="flex items-center gap-2.5">
-                      <CheckCircle size={16} className="text-brand-green shrink-0" />
+                    <div key={point} className="flex items-center gap-2">
+                      <CheckCircle size={14} className="text-brand-green shrink-0" />
                       <span className="text-sm text-brand-slate">{point}</span>
                     </div>
                   ))}
@@ -108,13 +108,25 @@ export default function ProductCategory() {
                     <span className="inline-block text-xs font-medium bg-brand-green/10 text-brand-green px-3 py-1 rounded-full mb-4">
                       {item.feature}
                     </span>
-                    <Link
-                      to="/contact"
-                      className="flex items-center justify-center gap-2 w-full bg-brand-navy text-white py-2.5 rounded-lg text-sm font-medium hover:bg-brand-blue transition-colors"
-                    >
-                      <Phone size={14} />
-                      Enquire Now
-                    </Link>
+                    {item.link ? (
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 w-full bg-brand-navy text-white py-2.5 rounded-lg text-sm font-medium hover:bg-brand-blue transition-colors"
+                      >
+                        <Phone size={14} />
+                        Enquire Now
+                      </a>
+                    ) : (
+                      <Link
+                        to="/contact"
+                        className="flex items-center justify-center gap-2 w-full bg-brand-navy text-white py-2.5 rounded-lg text-sm font-medium hover:bg-brand-blue transition-colors"
+                      >
+                        <Phone size={14} />
+                        Enquire Now
+                      </Link>
+                    )}
                   </div>
                 </div>
               </FadeInSection>
@@ -157,9 +169,9 @@ export default function ProductCategory() {
           <h2 className="text-2xl md:text-3xl font-display font-bold text-white mb-4">
             Interested in Our {category.title}?
           </h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            Reach out to our team for detailed specifications, bulk pricing, and
-            dealer opportunities. {COMPANY.responseRate}% response rate guaranteed.
+          <p className="text-white/60 mb-6 max-w-xl mx-auto">
+            Reach out for detailed specifications, bulk pricing, and dealer
+            opportunities.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
